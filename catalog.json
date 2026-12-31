@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "updated": "2026-12-31",
+  "note": "قائمة Cinema House الخاصة بعمرو. عدّلها بأداة catalog-editor وارفعها هنا باسم catalog.json",
+  "movies": [
+    {
+      "title": "His Girl Friday",
+      "year": 1940,
+      "rating": 7.8,
+      "category": "Comedy",
+      "poster": "https://archive.org/services/img/HisGirlFriday1940",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/HisGirlFriday1940/seqhisgirlfridayfull1d.mp4"
+    },
+    {
+      "title": "Sintel",
+      "year": 2010,
+      "rating": 7.4,
+      "category": "Fantasy",
+      "poster": "https://archive.org/services/img/sintel-2010",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/sintel-2010/Sintel%20%282010%29.mp4"
+    },
+    {
+      "title": "Elephants Dream",
+      "year": 2006,
+      "rating": 6.8,
+      "category": "Sci-Fi",
+      "poster": "https://archive.org/services/img/elephants-dream",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/elephants-dream/ElephantsDream.mp4"
+    },
+    {
+      "title": "Big Buck Bunny",
+      "year": 2008,
+      "rating": 8.0,
+      "category": "Animation",
+      "poster": "https://archive.org/services/img/BigBuckBunnyFULLHD60FPS",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/BigBuckBunnyFULLHD60FPS/Big%20Buck%20Bunny%20-%20FULL%20HD%2060FPS.mp4"
+    },
+    {
+      "title": "Tears of Steel",
+      "year": 2012,
+      "rating": 7.0,
+      "category": "Sci-Fi",
+      "poster": "https://archive.org/services/img/tears_of_steel_720p",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/tears_of_steel_720p/tears_of_steel_720p.mp4"
+    },
+    {
+      "title": "Cosmos Laundromat: First Cycle",
+      "year": 2015,
+      "rating": 7.2,
+      "category": "Animation",
+      "poster": "https://archive.org/services/img/cosmos-laundromat-first-cycle",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/cosmos-laundromat-first-cycle/Cosmos%20Laundromat%20-%20First%20Cycle.mp4"
+    },
+    {
+      "title": "Agent 327: Operation Barbershop",
+      "year": 2017,
+      "rating": 7.5,
+      "category": "Animation",
+      "poster": "https://archive.org/services/img/agent-327-operation-barbershop",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/agent-327-operation-barbershop/Agent%20327%20Operation%20Barbershop.ia.mp4"
+    },
+    {
+      "title": "Sherlock Jr.",
+      "year": 1924,
+      "rating": 8.2,
+      "category": "Comedy",
+      "poster": "https://archive.org/services/img/sherlock-jr-1924-restored-720p-hd",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/sherlock-jr-1924-restored-720p-hd/sherlock%20jr-1924-restored-720p-hd.mp4"
+    },
+    {
+      "title": "House on Haunted Hill",
+      "year": 1959,
+      "rating": 6.8,
+      "category": "Horror",
+      "poster": "https://archive.org/services/img/house-on-haunted-hill-1959-by-william-castle",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/house-on-haunted-hill-1959-by-william-castle/House.on.Haunted.Hill.1959.1080p.BluRay.x264.YIFY.mp4"
+    },
+    {
+      "title": "The Last Man on Earth",
+      "year": 1964,
+      "rating": 6.9,
+      "category": "Horror",
+      "poster": "https://archive.org/services/img/the-last-man-on-earth-1964.",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/the-last-man-on-earth-1964./The%20Last%20Man%20on%20Earth%201964..mp4"
+    },
+    {
+      "title": "Plan 9 from Outer Space",
+      "year": 1959,
+      "rating": 4.0,
+      "category": "Sci-Fi",
+      "poster": "https://archive.org/services/img/plan-9-from-outer-space_202011",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/plan-9-from-outer-space_202011/Plan%209%20from%20Outer%20Space%20%20%20Ed%20Wood%20%28full%20movie%29.ia.mp4"
+    },
+    {
+      "title": "Popeye Meets Sinbad the Sailor",
+      "year": 1936,
+      "rating": 7.6,
+      "category": "Animation",
+      "poster": "https://archive.org/services/img/popeye-meets-sinbad",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/popeye-meets-sinbad/POPEYE_MEETS_SINBAD.mp4"
+    },
+    {
+      "addedAt": "2026-12-29",
+      "category": "كلاسيك وكوميديا",
+      "duration": "مختارات",
+      "poster": "https://archive.org/services/img/charlie_chaplin_film_fest",
+      "rating": "8.0",
+      "story": "مختارات كلاسيكية من أفلام تشارلي تشابلن — عينة لاختبار التشغيل.",
+      "title": "Charlie Chaplin Film Fest",
+      "url": "https://archive.org/download/charlie_chaplin_film_fest/charlie_chaplin_film_fest.mp4",
+      "year": 1916
+    }
+  ],
+  "series": [
+    {
+      "title": "Flash Gordon (Serial)",
+      "year": 1936,
+      "rating": 6.5,
+      "category": "Sci-Fi",
+      "poster": "https://archive.org/services/img/flash-gordon-serial",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/flash-gordon-serial/Flash%20Gordon%20Ch01%20The%20Planet%20of%20Peril.mp4",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Flash Gordon Ch01 The Planet of Peril",
+              "episode": 1,
+              "url": "https://archive.org/download/flash-gordon-serial/Flash%20Gordon%20Ch01%20The%20Planet%20of%20Peril.mp4"
+            },
+            {
+              "title": "Flash Gordon Ch02 The Tunnel of Terror",
+              "episode": 2,
+              "url": "https://archive.org/download/flash-gordon-serial/Flash%20Gordon%20Ch02%20The%20Tunnel%20of%20Terror.mp4"
+            },
+            {
+              "title": "Flash Gordon Ch03 Captured by Shark Men",
+              "episode": 3,
+              "url": "https://archive.org/download/flash-gordon-serial/Flash%20Gordon%20Ch03%20Captured%20by%20Shark%20Men.mp4"
+            },
+            {
+              "title": "Flash Gordon Ch04 Battling the Sea Beast",
+              "episode": 4,
+              "url": "https://archive.org/download/flash-gordon-serial/Flash%20Gordon%20Ch04%20Battling%20the%20Sea%20Beast.mp4"
+            },
+            {
+              "title": "Flash Gordon Ch05 The Destroying Ray",
+              "episode": 5,
+              "url": "https://archive.org/download/flash-gordon-serial/Flash%20Gordon%20Ch05%20The%20Destroying%20Ray.mp4"
+            },
+            {
+              "title": "Flash Gordon Ch06 Flaming Torture",
+              "episode": 6,
+              "url": "https://archive.org/download/flash-gordon-serial/Flash%20Gordon%20Ch06%20Flaming%20Torture.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Adventures of Ozzie and Harriet",
+      "year": 1953,
+      "rating": 7.5,
+      "category": "Comedy",
+      "poster": "https://archive.org/services/img/the-adventures-of-ozzie-and-harriet-season-two",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/the-adventures-of-ozzie-and-harriet-season-two/The%20Adventures%20of%20Ozzie%20and%20Harriet%20-%20S02E01%20-%20The%20New%20Chairs.ia.mp4",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "The Adventures of Ozzie and Harriet - S02E01 - The New Chairs.ia",
+              "episode": 1,
+              "url": "https://archive.org/download/the-adventures-of-ozzie-and-harriet-season-two/The%20Adventures%20of%20Ozzie%20and%20Harriet%20-%20S02E01%20-%20The%20New%20Chairs.ia.mp4"
+            },
+            {
+              "title": "The Adventures of Ozzie and Harriet - S02E01 - The New Chairs",
+              "episode": 2,
+              "url": "https://archive.org/download/the-adventures-of-ozzie-and-harriet-season-two/The%20Adventures%20of%20Ozzie%20and%20Harriet%20-%20S02E01%20-%20The%20New%20Chairs.mp4"
+            },
+            {
+              "title": "The Adventures of Ozzie and Harriet - S02E02 - The Party.ia",
+              "episode": 3,
+              "url": "https://archive.org/download/the-adventures-of-ozzie-and-harriet-season-two/The%20Adventures%20of%20Ozzie%20and%20Harriet%20-%20S02E02%20-%20The%20Party.ia.mp4"
+            },
+            {
+              "title": "The Adventures of Ozzie and Harriet - S02E02 - The Party",
+              "episode": 4,
+              "url": "https://archive.org/download/the-adventures-of-ozzie-and-harriet-season-two/The%20Adventures%20of%20Ozzie%20and%20Harriet%20-%20S02E02%20-%20The%20Party.mp4"
+            },
+            {
+              "title": "The Adventures of Ozzie and Harriet - S02E03 - The Boys Paper Route.ia",
+              "episode": 5,
+              "url": "https://archive.org/download/the-adventures-of-ozzie-and-harriet-season-two/The%20Adventures%20of%20Ozzie%20and%20Harriet%20-%20S02E03%20-%20The%20Boys%20Paper%20Route.ia.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dick Tracy (Serial)",
+      "year": 1937,
+      "rating": 6.2,
+      "category": "Crime",
+      "poster": "https://archive.org/services/img/DickTracySerialChapter01TheSpiderStrikes",
+      "addedAt": "2026-12-31",
+      "url": "https://archive.org/download/DickTracySerialChapter01TheSpiderStrikes/DickTracySerial_1937_ch01_TheSpiderStrikes_512kb.mp4",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Dick Tracy Serial Chapter 01 The Spider Strikes",
+              "episode": 1,
+              "url": "https://archive.org/download/DickTracySerialChapter01TheSpiderStrikes/DickTracySerial_1937_ch01_TheSpiderStrikes_512kb.mp4"
+            },
+            {
+              "title": "Dick Tracy Serial 1937 ch02 The Bridge of Terror",
+              "episode": 2,
+              "url": "https://archive.org/download/DickTracySerial1937Ch02TheBridgeOfTerror/DickTracySerial_1937_ch02_TheBridgeOfTerror_512kb.mp4"
+            },
+            {
+              "title": "Dick Tracy Serial Chapter 03 - The Fur Pirates",
+              "episode": 3,
+              "url": "https://archive.org/download/DickTracySerialChapter03-TheFurPirates/Dicktracyserial_1937_chapter03_theFurPirates_512kb.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "addedAt": "2026-12-31",
+      "category": "تجريبي",
+      "poster": "https://archive.org/services/img/Sintel",
+      "rating": "",
+      "seasons": [
+        {
+          "episodes": [
+            {
+              "number": 1,
+              "title": "الحلقة الأولى — Big Buck Bunny",
+              "url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"
+            },
+            {
+              "number": 2,
+              "title": "الحلقة الثانية — Sintel",
+              "url": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4"
+            }
+          ],
+          "season": 1
+        }
+      ],
+      "story": "مسلسل عينة بحلقات لاختبار عرض المواسم والحلقات والتشغيل. استبدله بمسلسلاتك من أداة البائع.",
+      "title": "مختارات تجريبية",
+      "year": 2026
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema House — إضافة الأفلام والمسلسلات</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Tahoma,Arial,sans-serif;background:#050b18;color:#f2f5f7;
+       max-width:980px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:26px;margin:0 0 4px}
+  h1 .red{color:#ff2a33}
+  .sub{color:#9fb0c0;margin:0 0 24px;line-height:1.8}
+  .card{background:#0b1626;border:1px solid #1d3350;border-radius:16px;padding:20px;margin-bottom:18px}
+  label{display:block;color:#a9b6c3;margin:14px 0 6px;font-size:15px}
+  label:first-child{margin-top:0}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #35506b;
+       background:#0d1a29;color:#fff;font-size:16px;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid #d81b26;border-color:#d81b26}
+  textarea{direction:ltr;text-align:left;word-break:break-all}
+  textarea.ar{direction:rtl;text-align:right}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:170px}
+  .types{display:flex;gap:10px;margin-top:6px}
+  .types button{flex:1;background:#0d1a29;color:#cfe0ef;border:1px solid #35506b;
+       padding:13px;border-radius:10px;font-size:16px;cursor:pointer;font-family:inherit}
+  .types button.on{background:#d81b26;color:#fff;border-color:#d81b26;font-weight:bold}
+  .gen{width:100%;background:#d81b26;color:#fff;border:0;padding:16px;border-radius:12px;
+       font-size:19px;font-weight:bold;cursor:pointer;font-family:inherit;margin-top:20px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .actions button{flex:1;min-width:170px;background:#14304f;color:#fff;border:1px solid #35506b;
+       padding:13px;border-radius:10px;font-size:16px;cursor:pointer;font-family:inherit}
+  .note{color:#8fa3b5;font-size:14px;line-height:1.9}
+  #err{background:#2a0d10;border:1px solid #7a1d24;border-radius:12px;padding:12px 16px;
+       display:none;margin-top:16px;color:#ffb3b8}
+  #ok{background:#0a2417;border:1px solid #1e5c3a;border-radius:12px;padding:12px 16px;
+       display:none;margin-top:16px;color:#b8f0cd;line-height:1.9}
+  .grid{display:flex;flex-wrap:wrap;gap:14px}
+  .item{width:150px;background:linear-gradient(180deg,#122233,#0b1626);border:1px solid #22394f;
+       border-radius:14px;overflow:hidden;position:relative}
+  .item img{width:150px;height:214px;object-fit:cover;display:block;background:#1a2f47}
+  .item .t{padding:8px 10px;font-size:14px;font-weight:bold;line-height:1.5;min-height:44px}
+  .item .m{padding:0 10px 10px;color:#8fa3b5;font-size:12px}
+  .item .badge{position:absolute;top:8px;right:8px;background:rgba(5,11,18,.85);color:#fff;
+       font-size:11px;font-weight:bold;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+  .item .ops{display:flex;gap:6px;padding:0 8px 10px}
+  .item .ops button{flex:1;background:#14304f;color:#fff;border:1px solid #35506b;border-radius:8px;
+       padding:7px 0;cursor:pointer;font-family:inherit;font-size:13px}
+  .item .ops button.del{background:#3a0d12;border-color:#7a1d24}
+</style>
+</head>
+<body>
+<h1>CINEMA <span class="red">HOUSE</span> — إضافة الأفلام والمسلسلات</h1>
+<p class="sub">للبائع فقط. ضيف أفلامك ومسلسلاتك بروابط تشغيل مباشرة، وبعدين نزّل ملف
+<b>catalog.json</b> وارفعه على مستودعك <b>cinema-house</b> على GitHub (في الجذر، جنب index.html).
+التطبيق بيجلب القائمة عند الفتح، فالجديد بيظهر عند الناس من غير نسخة تطبيق جديدة،
+وقسم «الجديد» بيعرض الأحدث إضافة أول حاجة. الصفحة تشتغل من غير إنترنت.</p>
+
+<div class="card">
+  <label>١) ابدأ من قائمتك الحالية (اختياري): اختر ملف catalog.json أو الصق محتواه</label>
+  <input type="file" id="importFile" accept=".json,application/json">
+  <textarea id="importText" rows="3" placeholder='{"movies":[...],"series":[...]}'></textarea>
+  <div class="actions"><button id="importBtn">استيراد القائمة</button>
+  <button id="sampleBtn">ابدأ بقائمة فاضية</button></div>
+</div>
+
+<div class="card">
+  <label>٢) ضيف أو عدّل عنوانًا</label>
+  <div class="types">
+    <button id="typeMovie" class="on">فيلم</button>
+    <button id="typeSeries">مسلسل</button>
+  </div>
+  <div class="row">
+    <div><label>الاسم *</label><input id="fTitle" placeholder="مثال: اسم الفيلم"></div>
+    <div><label>السنة</label><input id="fYear" placeholder="2026"></div>
+    <div><label>التصنيف</label><input id="fCat" list="cats" placeholder="أكشن">
+      <datalist id="cats">
+        <option value="أكشن"><option value="دراما"><option value="كوميديا">
+        <option value="رعب"><option value="رومانسي"><option value="جريمة">
+        <option value="خيال علمي"><option value="فانتازيا ومغامرة">
+        <option value="رسوم وعائلي"><option value="كلاسيك"><option value="وثائقي">
+      </datalist></div>
+  </div>
+  <div class="row">
+    <div><label>التقييم (اختياري)</label><input id="fRating" placeholder="8.5"></div>
+    <div><label>المدة (اختياري)</label><input id="fDur" placeholder="ساعتين"></div>
+    <div><label>تاريخ الإضافة (بيحدد ترتيب «الجديد»)</label><input id="fAdded" type="date"></div>
+  </div>
+  <label>رابط البوستر (صورة مباشرة، يفضل عمودية)</label>
+  <input id="fPoster" placeholder="https://.../poster.jpg">
+  <label>القصة (اختياري)</label>
+  <textarea id="fStory" class="ar" rows="2"></textarea>
+
+  <div id="movieFields">
+    <label>رابط تشغيل الفيلم المباشر * (mp4 أو m3u8 — رابط صفحة مشاهدة مش هيشتغل)</label>
+    <input id="fUrl" placeholder="https://.../movie.mp4">
+    <label>جودات إضافية (اختياري، كل سطر: الاسم | الرابط)</label>
+    <textarea id="fQualities" rows="2" placeholder="1080p | https://.../1080.mp4"></textarea>
+    <label>رابط ترجمة SRT عربية (اختياري)</label>
+    <input id="fSub" placeholder="https://.../sub.srt">
+  </div>
+  <div id="seriesFields" style="display:none">
+    <label>الحلقات * (كل سطر: الموسم | رقم الحلقة | عنوان الحلقة | رابط التشغيل المباشر)</label>
+    <textarea id="fEpisodes" rows="6" placeholder="1 | 1 | الحلقة الأولى | https://.../ep1.mp4"></textarea>
+  </div>
+
+  <button class="gen" id="addBtn">إضافة للقائمة</button>
+  <div id="err"></div>
+  <div id="ok"></div>
+</div>
+
+<div class="card">
+  <label>٣) قائمتك الحالية (<span id="count">0</span>) — الأحدث إضافة في المقدمة زي ما هتظهر في «الجديد»</label>
+  <div class="grid" id="preview"></div>
+  <div class="actions">
+    <button id="downloadBtn">تنزيل catalog.json</button>
+    <button id="copyBtn">نسخ محتوى الملف</button>
+  </div>
+  <p class="note">بعد التنزيل: ارفع الملف على GitHub في مستودع موقعك داخل مجلد
+  جذر المستودع باسم <b>catalog.json</b> بالحرف، فيبقى رابطه
+  <span dir="ltr">https://adamamr400.github.io/cinema-house/catalog.json</span>
+  وهو الرابط الافتراضي في التطبيق. لو رفعته في مكان تاني، حط رابطه في إعدادات التطبيق
+  «رابط قائمة الأفلام والمسلسلات». روابط التشغيل لازم تكون مباشرة (mp4/m3u8)؛
+  رابط صفحة موقع مشاهدة مش هيشتغل جوه التطبيق. البوستر رابط صورة مباشر ويفضل عمودي.</p>
+</div>
+
+<script>
+'use strict';
+var catalog = { version: 1, updated: '', movies: [], series: [] };
+var curType = 'movie', editIndex = -1, editType = 'movie';
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function today(){ return new Date().toISOString().slice(0, 10); }
+function showErr(m){ var e = $('err'); e.textContent = m; e.style.display = m ? 'block' : 'none'; }
+function showOk(m){ var e = $('ok'); e.textContent = m; e.style.display = m ? 'block' : 'none'; }
+function setType(t){
+  curType = t;
+  $('typeMovie').className = t === 'movie' ? 'on' : '';
+  $('typeSeries').className = t === 'series' ? 'on' : '';
+  $('movieFields').style.display = t === 'movie' ? '' : 'none';
+  $('seriesFields').style.display = t === 'series' ? '' : 'none';
+}
+$('typeMovie').onclick = function(){ setType('movie'); };
+$('typeSeries').onclick = function(){ setType('series'); };
+$('fAdded').value = today();
+
+function allItems(){
+  var all = catalog.movies.map(function(it, i){ return { it: it, type: 'movie', i: i }; })
+    .concat(catalog.series.map(function(it, i){ return { it: it, type: 'series', i: i }; }));
+  all.sort(function(a, b){
+    return String(b.it.addedAt || '').localeCompare(String(a.it.addedAt || ''));
+  });
+  return all;
+}
+function renderPreview(){
+  var all = allItems();
+  $('count').textContent = all.length;
+  $('preview').innerHTML = all.length ? all.map(function(x){
+    var it = x.it;
+    return '<div class="item">' +
+      (it.poster ? '<img src="' + esc(it.poster) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
+                 : '<img alt="">') +
+      '<span class="badge">' + (x.type === 'series' ? 'مسلسل' : 'فيلم') + '</span>' +
+      '<div class="t">' + esc(it.title) + '</div>' +
+      '<div class="m">' + esc([it.year || '', it.category || '', it.addedAt || '']
+        .filter(Boolean).join(' • ')) + '</div>' +
+      '<div class="ops"><button data-edit="' + x.type + ':' + x.i + '">تعديل</button>' +
+      '<button class="del" data-del="' + x.type + ':' + x.i + '">حذف</button></div></div>';
+  }).join('') : '<p class="note">القائمة فاضية لسه. ضيف أول فيلم أو مسلسل من فوق.</p>';
+  var btns = document.querySelectorAll('[data-edit],[data-del]');
+  for (var i = 0; i < btns.length; i++) {
+    (function(btn){
+      btn.onclick = function(){
+        var ref = (btn.getAttribute('data-edit') || btn.getAttribute('data-del')).split(':');
+        var type = ref[0], idx = +ref[1];
+        if (btn.hasAttribute('data-del')) {
+          (type === 'series' ? catalog.series : catalog.movies).splice(idx, 1);
+          renderPreview(); showOk('اتحذف من القائمة. نزّل الملف وارفعه عشان يختفي من التطبيق.');
+        } else fillForm(type, idx);
+      };
+    })(btns[i]);
+  }
+}
+function fillForm(type, idx){
+  var it = (type === 'series' ? catalog.series : catalog.movies)[idx];
+  if (!it) return;
+  setType(type); editType = type; editIndex = idx;
+  $('fTitle').value = it.title || ''; $('fYear').value = it.year || '';
+  $('fCat').value = it.category || ''; $('fRating').value = it.rating || '';
+  $('fDur').value = it.duration || ''; $('fAdded').value = it.addedAt || today();
+  $('fPoster').value = it.poster || ''; $('fStory').value = it.story || '';
+  $('fUrl').value = it.url || ''; $('fSub').value = it.subtitle || '';
+  $('fQualities').value = (it.qualities || []).map(function(q){
+    return q.label + ' | ' + q.url; }).join('\n');
+  var lines = [];
+  (it.seasons || []).forEach(function(s){
+    (s.episodes || []).forEach(function(ep){
+      lines.push(s.season + ' | ' + ep.number + ' | ' + ep.title + ' | ' + ep.url);
+    });
+  });
+  $('fEpisodes').value = lines.join('\n');
+  $('addBtn').textContent = 'حفظ التعديل';
+  window.scrollTo(0, 0);
+}
+function parseLines(text){
+  return String(text || '').split(/\r?\n/).map(function(l){ return l.trim(); })
+    .filter(Boolean);
+}
+$('addBtn').onclick = function(){
+  showErr(''); showOk('');
+  var title = $('fTitle').value.trim();
+  if (!title) { showErr('اكتب اسم الفيلم أو المسلسل الأول.'); return; }
+  var it = {
+    title: title,
+    year: $('fYear').value.trim() ? +$('fYear').value.trim() || $('fYear').value.trim() : '',
+    category: $('fCat').value.trim() || 'عام',
+    rating: $('fRating').value.trim(),
+    duration: $('fDur').value.trim(),
+    poster: $('fPoster').value.trim(),
+    story: $('fStory').value.trim(),
+    addedAt: $('fAdded').value || today()
+  };
+  if (curType === 'movie') {
+    var qualities = parseLines($('fQualities').value).map(function(l){
+      var p = l.split('|').map(function(x){ return x.trim(); });
+      return p.length > 1 ? { label: p[0], url: p.slice(1).join('|') }
+                          : { label: 'جودة', url: p[0] };
+    }).filter(function(q){ return /^https?:\/\//.test(q.url); });
+    it.url = $('fUrl').value.trim();
+    if (!it.url && qualities.length) it.url = qualities[0].url;
+    if (!/^https?:\/\//.test(it.url)) {
+      showErr('رابط تشغيل الفيلم لازم يكون رابطًا مباشرًا يبدأ بـ http (mp4 أو m3u8).');
+      return;
+    }
+    if (qualities.length) it.qualities = qualities;
+    if ($('fSub').value.trim()) it.subtitle = $('fSub').value.trim();
+  } else {
+    var bySeason = {};
+    var lines = parseLines($('fEpisodes').value);
+    for (var i = 0; i < lines.length; i++) {
+      var p = lines[i].split('|').map(function(x){ return x.trim(); });
+      var season = 1, num = i + 1, epTitle = '', url = '';
+      if (p.length >= 4) { season = +p[0] || 1; num = +p[1] || (i + 1); epTitle = p[2]; url = p.slice(3).join('|'); }
+      else if (p.length === 2) { epTitle = p[0]; url = p[1]; }
+      else if (p.length === 1) { url = p[0]; }
+      if (!/^https?:\/\//.test(url)) {
+        showErr('سطر حلقة من غير رابط تشغيل مباشر: ' + lines[i]);
+        return;
+      }
+      if (!bySeason[season]) bySeason[season] = [];
+      bySeason[season].push({ number: num, title: epTitle || ('الحلقة ' + num), url: url });
+    }
+    var seasons = Object.keys(bySeason).sort(function(a, b){ return a - b; })
+      .map(function(s){ return { season: +s, episodes: bySeason[s] }; });
+    if (!seasons.length) { showErr('ضيف حلقة واحدة على الأقل برابط تشغيل مباشر.'); return; }
+    it.seasons = seasons;
+  }
+  var list = curType === 'series' ? catalog.series : catalog.movies;
+  if (editIndex > -1 && editType === curType) list[editIndex] = it;
+  else list.push(it);
+  editIndex = -1;
+  $('addBtn').textContent = 'إضافة للقائمة';
+  ['fTitle','fYear','fRating','fDur','fPoster','fStory','fUrl','fQualities','fSub','fEpisodes']
+    .forEach(function(id){ $(id).value = ''; });
+  $('fAdded').value = today();
+  renderPreview();
+  showOk('اتضاف «' + title + '» للقائمة. لما تخلص، نزّل catalog.json وارفعه على موقعك.');
+};
+function importCatalog(text){
+  try{
+    var d = JSON.parse(text);
+    catalog = { version: 1, updated: d.updated || '',
+      movies: Array.isArray(d.movies) ? d.movies : [],
+      series: Array.isArray(d.series) ? d.series : [] };
+    editIndex = -1; renderPreview();
+    showOk('اتستوردت القائمة: ' + catalog.movies.length + ' فيلم و' +
+      catalog.series.length + ' مسلسل.');
+    showErr('');
+  }catch(e){ showErr('الملف أو النص مش JSON سليم: ' + e.message); }
+}
+$('importBtn').onclick = function(){
+  var f = $('importFile').files[0];
+  if (f) {
+    var r = new FileReader();
+    r.onload = function(){ importCatalog(String(r.result || '')); };
+    r.readAsText(f);
+  } else if ($('importText').value.trim()) importCatalog($('importText').value);
+  else showErr('اختر ملف catalog.json أو الصق محتواه الأول.');
+};
+$('sampleBtn').onclick = function(){
+  catalog = { version: 1, updated: '', movies: [], series: [] };
+  editIndex = -1; renderPreview(); showOk('بدأت بقائمة فاضية.');
+};
+function exportText(){
+  catalog.updated = today();
+  return JSON.stringify(catalog, null, 2);
+}
+$('downloadBtn').onclick = function(){
+  var blob = new Blob([exportText()], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'catalog.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showOk('نزل ملف catalog.json. ارفعه على مستودع cinema-house، وافتح التطبيق هتلاقي الجديد في المقدمة.');
+};
+$('copyBtn').onclick = function(){
+  var text = exportText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ showOk('اتنسخ محتوى catalog.json.'); });
+  } else {
+    $('importText').value = text;
+    showOk('المحتوى ظهر في خانة الاستيراد فوق، انسخه من هناك.');
+  }
+};
+renderPreview();
+</script>
+</body>
+</html>
