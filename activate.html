@@ -140,6 +140,17 @@ if (!hasSession) {
 } else {
   setStatus('امسح QR الكود اللي بعتهولك البائع، أو الصق الكود تحت ودوس «فعّل الشاشة».');
 }
+/* Tell the TV the phone arrived (only when no code is being sent yet,
+   so the ping can never overwrite a delivered code). */
+if (hasSession && !codeEl.value) {
+  var pingBody = 'CHQR1.ping.' + Date.now();
+  [RELAY_BASE + params.s, RELAY_FALLBACK + 'ch-act-' + params.s].forEach(function(u){
+    try{
+      if (window.fetch) fetch(u, { method: 'POST',
+        headers: { 'Content-Type': 'text/plain' }, body: pingBody }).catch(function(){});
+    }catch(e){}
+  });
+}
 if ('BarcodeDetector' in window && navigator.mediaDevices &&
     navigator.mediaDevices.getUserMedia) {
   scanBtn.style.display = '';
@@ -178,14 +189,21 @@ function sendCode(){
       xhr.send(payload);
     }
   }
+  /* Post to BOTH relays: if the TV still runs an older build polling
+     only ntfy (or the phone page was cached), one-sided posting silently
+     lost the activation («مش شغال بردو» 2026-12-31). Success = either. */
+  var urls = [RELAY_BASE + params.s, RELAY_FALLBACK + 'ch-act-' + params.s];
   var tries = 0;
   (function attempt(){
     tries++;
-    post(RELAY_BASE + params.s, function(sent){
-      if (sent) { ok(); return; }
-      if (tries < 3) { setTimeout(attempt, 1200); return; }
-      post(RELAY_FALLBACK + 'ch-act-' + params.s, function(sent2){
-        if (sent2) ok(); else fail();
+    var pending = urls.length, sentAny = false;
+    urls.forEach(function(u){
+      post(u, function(sent){
+        if (sent) sentAny = true;
+        if (--pending > 0) return;
+        if (sentAny) ok();
+        else if (tries < 3) setTimeout(attempt, 1500);
+        else fail();
       });
     });
   })();
