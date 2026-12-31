@@ -46,7 +46,10 @@
 
 <script>
 'use strict';
-var RELAY_BASE = 'https://ntfy.sh/';
+/* Amr's own Cloudflare relay: ntfy.sh failed to deliver from his
+   phone («تعذر الإرسال» 2026-12-31), so it is only a last fallback. */
+var RELAY_BASE = 'https://cinema-house-relay.amr-iptv.workers.dev/s/';
+var RELAY_FALLBACK = 'https://ntfy.sh/';
 function hashStr(str){
   var h = 5381;
   for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
@@ -148,7 +151,6 @@ function sendCode(){
   goBtn.disabled = true;
   setStatus('جارٍ إرسال التفعيل لشاشتك…');
   var payload = encryptPayload(code, params.k);
-  var url = RELAY_BASE + 'ch-act-' + params.s;
   function ok(){
     try{ localStorage.removeItem('chActivationCode'); }catch(e){}
     setStatus('اتفعّلت شاشتك ✓ بص عليها دلوقتي، المفروض الاشتراك اشتغل.', 'ok');
@@ -158,22 +160,35 @@ function sendCode(){
     setStatus('تعذر الإرسال، تأكد من إنترنت الموبايل وحاول تاني.', 'err');
     goBtn.disabled = false;
   }
-  if (window.fetch) {
-    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
-                 body: payload })
-      .then(function(r){ if (r.ok) ok(); else fail(); }, fail);
-  } else {
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', url, true);
-    xhr.setRequestHeader('Content-Type', 'text/plain');
-    xhr.onreadystatechange = function(){
-      if (xhr.readyState === 4) {
-        if (xhr.status >= 200 && xhr.status < 300) ok(); else fail();
-      }
-    };
-    xhr.onerror = fail;
-    xhr.send(payload);
+  function post(url, done){
+    if (window.fetch) {
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+                   body: payload })
+        .then(function(r){ done(!!r.ok); }, function(){ done(false); });
+    } else {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', url, true);
+      xhr.setRequestHeader('Content-Type', 'text/plain');
+      xhr.timeout = 12000;
+      xhr.onreadystatechange = function(){
+        if (xhr.readyState === 4) done(xhr.status >= 200 && xhr.status < 300);
+      };
+      xhr.onerror = function(){ done(false); };
+      xhr.ontimeout = function(){ done(false); };
+      xhr.send(payload);
+    }
   }
+  var tries = 0;
+  (function attempt(){
+    tries++;
+    post(RELAY_BASE + params.s, function(sent){
+      if (sent) { ok(); return; }
+      if (tries < 3) { setTimeout(attempt, 1200); return; }
+      post(RELAY_FALLBACK + 'ch-act-' + params.s, function(sent2){
+        if (sent2) ok(); else fail();
+      });
+    });
+  })();
 }
 goBtn.onclick = sendCode;
 scanBtn.onclick = function(){
